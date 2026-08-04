@@ -1,0 +1,38 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: weather-service
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+    mongodb:
+      uri: mongodb://localhost:27017/agrosarthi_db
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+weather:
+  api:
+    key: 280b3dfa67bf2b480fcf1b286f2ee071
+    base-url: https://api.openweathermap.org/data/2.5

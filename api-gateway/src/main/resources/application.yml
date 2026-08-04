@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: auth-service
+              uri: lb://AUTH-SERVICE
+              predicates:
+                - Path=/auth/**
+
+            - id: weather-service
+              uri: lb://WEATHER-SERVICE
+              predicates:
+                - Path=/weather/**
+
+            - id: user-service
+              uri: lb://USER-SERVICE
+              predicates:
+                - Path=/farmer/**
+
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+
+jwt:
+  secret: rehan-agro-sarthi-system-jwt-secret-key-2026
+
+server:
+  port: 8080
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
