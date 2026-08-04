@@ -14,7 +14,7 @@
         <module name="eureka-server" />
         <module name="notification-service" />
       </profile>
-      <profile name="Annotation profile for crop-disease-detecion-service" enabled="true">
+      <profile name="Annotation profile for gemini-service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
@@ -22,18 +22,22 @@
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar" />
         </processorPath>
         <module name="crop-disease-detecion-service" />
-        <module name="weather-service" />
+        <module name="gemini-service" />
         <module name="user-service" />
+        <module name="weather-service" />
+        <module name="advisory-service" />
       </profile>
     </annotationProcessing>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="advisory-service" options="-parameters" />
       <module name="api-gateway" options="-parameters" />
       <module name="auth-service" options="-parameters" />
       <module name="config-server" options="-parameters" />
       <module name="crop-disease-detecion-service" options="-parameters" />
       <module name="eureka-server" options="-parameters" />
+      <module name="gemini-service" options="-parameters" />
       <module name="notification-service" options="-parameters" />
       <module name="user-service" options="-parameters" />
       <module name="weather-service" options="-parameters" />

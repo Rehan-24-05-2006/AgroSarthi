@@ -7,6 +7,7 @@ spring:
       server:
         webflux:
           routes:
+
             - id: auth-service
               uri: lb://AUTH-SERVICE
               predicates:
@@ -21,6 +22,21 @@ spring:
               uri: lb://USER-SERVICE
               predicates:
                 - Path=/farmer/**
+
+            - id: advisory-service
+              uri: lb://ADVISORY-SERVICE
+              predicates:
+                - Path=/advise/**
+
+            - id: crop-disease-detecion-service
+              uri: lb://CROP-DISEASE-DETECION-SERVICE
+              predicates:
+                - Path=/detection/**
+
+            - id: gemini-service
+              uri: lb://GEMINI-SERVICE
+              predicates:
+                - Path=/gemini/**
 
           discovery:
             locator:
