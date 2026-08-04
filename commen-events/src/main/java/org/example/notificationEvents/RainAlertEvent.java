@@ -14,6 +14,5 @@ public class RainAlertEvent {
     private String city;
     private List<String> emails;
     private double rainProbability;
-    private String message;
 
 }

@@ -25,14 +25,12 @@ public class WeatherCheck {
             double rainProbability = weatherService.getRainProbability(city);
             System.out.println(city + " Rain Chance : " + rainProbability);
 
-            if (rainProbability > 60) {
-
+            if (rainProbability > 50) {
                 RainAlertEvent notification = new RainAlertEvent();
 
                 notification.setCity(city);
                 notification.setEmails(emails);
                 notification.setRainProbability(rainProbability);
-                notification.setMessage("Rain chances are high in " + city);
                 producerService.sendRainAlertEvent(notification);
 
                 System.out.println("Send Alert To : " + emails);

@@ -22,4 +22,19 @@ public class EmailService {
         log.info("Otp send to mail Successfully, Done it");
     }
 
+    public void sendRainAlertMail(String city, String email, String rainProbability) {
+        SimpleMailMessage message = new SimpleMailMessage();
+        message.setTo(email);
+        message.setSubject("Rain Alert - " + city);
+        message.setText(
+                "Heavy rain is expected in " + city +
+                        ".\nRain Probability: " + rainProbability + "%" +
+                        "\n\nTeam AgroSarthi\nThanks"
+        );
+
+        mailSender.send(message);
+
+        log.info("Rain alert mail sent to {}", email);
+    }
+
 }
