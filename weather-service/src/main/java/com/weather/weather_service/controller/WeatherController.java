@@ -6,11 +6,9 @@ import com.weather.weather_service.dto.CurrentWeatherResponse;
 import com.weather.weather_service.dto.ForecastResponse;
 import com.weather.weather_service.service.WeatherService;
 import lombok.RequiredArgsConstructor;
+import org.example.weather.WeatherResponse;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/weather")
@@ -64,4 +62,10 @@ public class WeatherController {
         return ResponseEntity.ok(
                 weatherService.getAlerts(city));
     }
+
+    @PostMapping("/decision-weather")
+    public ResponseEntity<WeatherResponse> getWeatherResponse(@RequestBody String city) {
+       return ResponseEntity.ok(weatherService.getWeatherResponse(city));
+    }
+
 }

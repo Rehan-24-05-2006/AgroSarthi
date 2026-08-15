@@ -1,5 +1,8 @@
 package com.userservice.user_service.service;
 
+import com.userservice.user_service.client.AuthClient;
+import com.userservice.user_service.client.WeatherClient;
+import com.userservice.user_service.dto.FarmerDashboard;
 import com.userservice.user_service.dto.FarmerGetProfile;
 import com.userservice.user_service.dto.FarmerRegisterRequest;
 import com.userservice.user_service.entity.CityList;
@@ -8,6 +11,9 @@ import com.userservice.user_service.repository.UserCityRepository;
 import com.userservice.user_service.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.example.auth.FarmerName;
+import org.example.userEvents.FarmerProfileEvent;
+import org.example.weather.WeatherResponse;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -21,6 +27,9 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final UserCityRepository cityRepository;
+
+    private final WeatherClient weatherClient;
+    private final AuthClient authClient;
 
 
     public FarmerProfile getFarmerProfileByUserId(Long userId) {
@@ -90,5 +99,39 @@ public class UserService {
         FarmerProfile profile = getFarmerProfileByUserId(userId);
         userRepository.deleteById(profile.getId());
         return true;
+    }
+
+    public FarmerProfileEvent farmerProfile(Long userId) {
+        FarmerProfile userProfile = userRepository.findByUserId(userId).orElse(null);
+
+        if (userProfile == null) {
+            log.error("Farmer Profile Not found");
+            throw new RuntimeException("Farmer Profile Not found : ->  UserService.java");
+        }
+
+        return new FarmerProfileEvent(
+                userProfile.getId(),
+                userProfile.getLocation(),
+                userProfile.getLandArea(),
+                userProfile.getSoilType(),
+                userProfile.getFarmingType()
+        );
+    }
+
+    public FarmerDashboard farmerDashboard(Long userId) {
+        FarmerProfile userProfile = userRepository.findByUserId(userId).orElse(null);
+        if (userProfile == null) {
+            throw new RuntimeException("Farmer Not found : -> UserService");
+        }
+        FarmerDashboard farmer = new FarmerDashboard();
+        farmer.setCity(userProfile.getLocation());
+
+        FarmerName farmerName = authClient.getFarmerName(userId);
+        farmer.setFarmerName(farmerName.getName());
+
+        WeatherResponse weatherResponse = weatherClient.getWeatherResponse(userProfile.getLocation());
+        farmer.setTemperature(weatherResponse.getTemperature());
+
+        return farmer;
     }
 }

@@ -1,9 +1,12 @@
 package com.userservice.user_service.controller;
 
+import com.userservice.user_service.dto.FarmerDashboard;
 import com.userservice.user_service.dto.FarmerGetProfile;
 import com.userservice.user_service.dto.FarmerRegisterRequest;
+import com.userservice.user_service.entity.FarmerProfile;
 import com.userservice.user_service.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.example.userEvents.FarmerProfileEvent;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -30,10 +33,22 @@ public class UserController {
         return ResponseEntity.ok(userService.getFarmerProfile(userId));
     }
 
+    // Get User Profile
+    @PostMapping("/farmer-profile")
+    public ResponseEntity<FarmerProfileEvent> getFarmerProfile(@RequestHeader("X-User-Id") Long userId) {
+        return ResponseEntity.ok(userService.farmerProfile(userId));
+    }
+
     // delete details
     @DeleteMapping("/farmer-remove")
     public ResponseEntity<Boolean> removeFarmersProfile(@RequestHeader("X-User-Id") Long userId) {
         return ResponseEntity.ok(userService.removeFarmerProfile(userId));
+    }
+
+    // Get FarmerDashboard
+    @GetMapping("/farmer-dashboard")
+    public ResponseEntity<FarmerDashboard> farmerDashboard(@RequestHeader("X-User-Id") Long userId) {
+        return ResponseEntity.ok(userService.farmerDashboard(userId));
     }
 
 }

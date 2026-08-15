@@ -1,6 +1,7 @@
 package com.weather.weather_service.service;
 
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.weather.weather_service.dto.*;
 import com.weather.weather_service.entity.WeatherAlert;
 import com.weather.weather_service.entity.WeatherHistory;
@@ -9,6 +10,7 @@ import com.weather.weather_service.repository.WeatherHistoryRepository;
 
 import lombok.RequiredArgsConstructor;
 
+import org.example.weather.WeatherResponse;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -142,4 +144,73 @@ public class WeatherService {
         return pop * 100;
     }
 
+
+    public WeatherResponse getWeatherResponse(String city) {
+
+        String currentUrl = baseUrl
+                + "/weather?q=" + city
+                + "&appid=" + apiKey
+                + "&units=metric";
+
+        String forecastUrl = baseUrl
+                + "/forecast?q=" + city
+                + "&appid=" + apiKey
+                + "&units=metric";
+
+        JsonNode current = restTemplate.getForObject(
+                currentUrl,
+                JsonNode.class
+        );
+
+        JsonNode forecast = restTemplate.getForObject(
+                forecastUrl,
+                JsonNode.class
+        );
+
+        WeatherResponse response = new WeatherResponse();
+
+        // Current temperature
+        response.setTemperature(
+                current.path("main").path("temp").asDouble()
+        );
+
+        // Current humidity
+        response.setHumidity(
+                current.path("main").path("humidity").asDouble()
+        );
+
+        // Current rainfall
+        double rainfall = 0;
+
+        if (current.has("rain")) {
+            rainfall = current.path("rain")
+                    .path("1h")
+                    .asDouble(0);
+        }
+
+        response.setRainfall(rainfall);
+
+        // Forecast rain probability
+        double rainProbability = 0;
+
+        if (forecast.has("list")) {
+
+            for (JsonNode item : forecast.path("list")) {
+
+                double probability = item
+                        .path("pop")
+                        .asDouble(0);
+
+                rainProbability = Math.max(
+                        rainProbability,
+                        probability
+                );
+            }
+        }
+
+        response.setRainProbability(
+                rainProbability * 100
+        );
+        return response;
+    }
 }

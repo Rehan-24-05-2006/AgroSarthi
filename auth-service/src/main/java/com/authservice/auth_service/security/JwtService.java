@@ -15,7 +15,7 @@ import java.util.function.Function;
 public class JwtService {
 
     private static final String SECRET =
-            "rehan-agro-sarthi-system-jwt-secret-key-2026";
+            "rehan-agro-sarthi-system-jwt-secret-key-2026-secure-384-bit";
 
 
     private final SecretKey key =

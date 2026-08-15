@@ -43,8 +43,23 @@ spring:
               enabled: true
               lower-case-service-id: true
 
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins:
+                  - "http://localhost:5173"
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders:
+                  - "*"
+                allowCredentials: true
+
 jwt:
-  secret: rehan-agro-sarthi-system-jwt-secret-key-2026
+  secret: rehan-agro-sarthi-system-jwt-secret-key-2026-secure-384-bit
 
 server:
   port: 8080

@@ -37,4 +37,15 @@ public class EmailService {
         log.info("Rain alert mail sent to {}", email);
     }
 
+    public void sendTaskCompleteMail(String email, String task) {
+
+        SimpleMailMessage message = new SimpleMailMessage();
+        message.setTo(email);
+        message.setSubject("Task Completed Successfully :)");
+        message.setText("Task Completed Successful\n\nTask is ' " + task + " ' Completed Successfully !\n\n\n Thanks\nTeam AgroSarthi");
+
+        mailSender.send(message);
+        log.info("Task Completed alert mail sent to {}", email);
+    }
+
 }

@@ -5,6 +5,7 @@ import com.authservice.auth_service.entity.Role;
 import com.authservice.auth_service.entity.Users;
 import com.authservice.auth_service.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.example.auth.FarmerName;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -30,5 +31,13 @@ public class UserService {
         userRepository.save(user);
 
         return true;
+    }
+
+    public FarmerName getFarmerName(Long id) {
+        Users user = userRepository.findById(id).orElse(null);
+        if (user == null) {
+            throw new RuntimeException("User Not found : -> AuthService.java");
+        }
+        return new FarmerName(user.getName());
     }
 }

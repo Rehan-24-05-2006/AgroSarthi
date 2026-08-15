@@ -34,3 +34,7 @@ management:
         include: "*"
 
 
+gemini:
+  api-key: AQ.Ab8RN6L2O4XoMcFBXOnMvMJwIiWas_wgvtsD-zgq34Mq6n2fAQ
+
+

@@ -7,12 +7,10 @@ import com.authservice.auth_service.service.OtpService;
 import com.authservice.auth_service.service.UserService;
 import com.authservice.auth_service.service.configServices.AuthService;
 import lombok.RequiredArgsConstructor;
+import org.example.auth.FarmerName;
 import org.example.notificationEvents.OtpEvent;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
@@ -50,6 +48,11 @@ public class AuthController {
     public ResponseEntity<Boolean> regenerateOtp(@RequestBody RegisterRequest request) {
         otpService.regenerateOtp(request);
         return ResponseEntity.ok(true);
+    }
+
+    @PostMapping("/get-name")
+    public ResponseEntity<FarmerName> getFarmerName(@RequestHeader("X-User-Id") Long id) {
+        return ResponseEntity.ok(userService.getFarmerName(id));
     }
 
 }

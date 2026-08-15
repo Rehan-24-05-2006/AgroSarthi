@@ -5,8 +5,9 @@ spring:
   application:
     name: advisory-service
 
-  mongodb:
-    uri: mongodb://localhost:27017/agrosarthi_db
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/agrosarthi_db
 
   kafka:
     bootstrap-servers: localhost:9092

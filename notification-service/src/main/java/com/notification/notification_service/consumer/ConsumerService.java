@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.notificationEvents.OtpEvent;
 import org.example.notificationEvents.RainAlertEvent;
+import org.example.notificationEvents.TaskCompletedAlert;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
 
@@ -25,5 +26,10 @@ public class ConsumerService {
         event.getEmails().forEach(email ->
                 mailService.sendRainAlertMail(event.getCity(), email, String.valueOf(event.getRainProbability()))
         );
+    }
+
+    @KafkaListener(topics = "task-complete-event", groupId = "notification-group")
+    public void sendTaskCompletedAlert(TaskCompletedAlert event) {
+        mailService.sendTaskCompleteMail(event.getEmail(), event.getTask());
     }
 }

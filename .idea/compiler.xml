@@ -7,14 +7,14 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="config-server" />
-        <module name="auth-service" />
         <module name="api-gateway" />
+        <module name="config-server" />
         <module name="commen-events" />
+        <module name="auth-service" />
         <module name="eureka-server" />
         <module name="notification-service" />
       </profile>
-      <profile name="Annotation profile for gemini-service" enabled="true">
+      <profile name="Annotation profile for user-service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
