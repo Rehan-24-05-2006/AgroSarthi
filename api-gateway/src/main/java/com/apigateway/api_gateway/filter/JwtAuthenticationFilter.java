@@ -30,18 +30,24 @@ public class JwtAuthenticationFilter implements GlobalFilter {
                 .getPath();
 
         // Allow login and register APIs
-        if (path.equals("/auth/login") || path.equals("/auth/admin/register")) {
+        if (path.equals("/auth/login") ||
+                path.equals("/auth/register") ||
+//                path.equals("/auth/admin/register") ||
+                path.equals("/auth/otp-generate") ||
+                path.equals("/auth/otp-varify") ||
+                path.equals("/auth/otp-regenerate")
+        ) {
             log.info("Allow authentication APIs");
             return chain.filter(exchange);
         }
 
         // Get Authorization Header
         String authHeader = exchange.getRequest()
-                        .getHeaders()
-                        .getFirst("Authorization");
+                .getHeaders()
+                .getFirst("Authorization");
 
 
-        if(authHeader == null || !authHeader.startsWith("Bearer ")){
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             log.error("JWT token missing");
             exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
             return exchange.getResponse().setComplete();
@@ -52,7 +58,7 @@ public class JwtAuthenticationFilter implements GlobalFilter {
         String token = authHeader.substring(7);
 
         // Validate JWT
-        if(!jwtUtil.validateToken(token)){
+        if (!jwtUtil.validateToken(token)) {
 
             log.error("Invalid JWT token");
             exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
@@ -69,13 +75,47 @@ public class JwtAuthenticationFilter implements GlobalFilter {
 
         log.info("Authenticated User : {} {}", userId, email);
 
-        // Add user information to request header
+
+        if (role.equalsIgnoreCase("ADMIN")) {
+
+            boolean allowed = path.startsWith("/admin/")
+                    || path.startsWith("/auth/")
+                    || path.startsWith("/advise/")
+                    || path.startsWith("/gemini/")
+                    || path.startsWith("/farmer/")
+                    || path.startsWith("/weather/")
+                    || path.startsWith("/detection/");
+
+            if (!allowed) {
+                log.warn("ADMIN access denied: {} tried to access {}", email, path);
+                exchange.getResponse().setStatusCode(HttpStatus.FORBIDDEN);
+                return exchange.getResponse().setComplete();
+            }
+        }
+        else if (role.equalsIgnoreCase("USER")) {
+
+            boolean allowed = path.startsWith("/auth/")
+                    || path.startsWith("/advise/")
+                    || path.startsWith("/gemini/")
+                    || path.startsWith("/farmer/")
+                    || path.startsWith("/weather/")
+                    || path.startsWith("/detection/");
+
+            if (!allowed) {
+                log.warn("USER access denied: {} tried to access {}", email, path);
+                exchange.getResponse()
+                        .setStatusCode(HttpStatus.FORBIDDEN);
+                return exchange.getResponse().setComplete();
+            }
+        }
+
+
         ServerHttpRequest request = exchange.getRequest()
-                        .mutate()
-                        .header("X-User-Id", userId)
-                        .header("X-User-Email", email)
-                        .header("X-User-Role", role)
-                        .build();
+                .mutate()
+                .header("X-User-Id", userId)
+                .header("X-User-Email", email)
+                .header("X-User-Role", role)
+                .build();
 
         // Forward modified request
         return chain.filter(exchange.mutate().request(request).build());

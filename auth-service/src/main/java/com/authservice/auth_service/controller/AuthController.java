@@ -29,7 +29,7 @@ public class AuthController {
         return ResponseEntity.ok(userService.userRegister(request));
     }
 
-    // Admin Register
+//  Admin Register
     @PostMapping("/admin/register")
     public ResponseEntity<Boolean> adminRegister(@RequestBody RegisterRequest request) {
         return ResponseEntity.ok(adminService.adminRegister(request));

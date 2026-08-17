@@ -129,7 +129,7 @@ public class UserService {
         FarmerDashboard farmer = new FarmerDashboard();
         farmer.setCity(userProfile.getLocation());
 
-        FarmerName farmerName = authClient.getFarmerName(userId);
+        FarmerName farmerName = authClient.postFarmerName(userId);
         farmer.setFarmerName(farmerName.getName());
 
         WeatherResponse weatherResponse = weatherClient.getWeatherResponse(userProfile.getLocation());

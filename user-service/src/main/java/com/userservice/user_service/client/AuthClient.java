@@ -9,6 +9,6 @@ import org.springframework.web.bind.annotation.RequestHeader;
 public interface AuthClient {
 
     @PostMapping("/auth/get-name")
-    FarmerName getFarmerName(@RequestHeader("X-User-Id") Long id);
+    FarmerName postFarmerName(@RequestHeader("X-User-Id") Long id);
 
 }
