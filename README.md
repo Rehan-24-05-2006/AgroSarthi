@@ -302,6 +302,14 @@ AgroSarthi follows a distributed Microservices Architecture.
 
 ---
 
+# 🚀 Languages & Tools
+
+<p align="center">
+
+<img src="https://skillicons.dev/icons?i=java,spring,react,js,html,css,bootstrap,mongodb,mysql,redis,kafka,git,github,postman,maven,vscode,idea" />
+
+</p>
+
 # 🚀 Getting Started
 
 ## Clone Repository
