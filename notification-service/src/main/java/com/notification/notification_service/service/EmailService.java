@@ -48,4 +48,13 @@ public class EmailService {
         log.info("Task Completed alert mail sent to {}", email);
     }
 
+    public void sendUserRegisterConformationMail(String name, String email) {
+        SimpleMailMessage message = new SimpleMailMessage();
+
+        message.setTo(email);
+        message.setSubject("Registration Conformation !");
+        message.setText(name + " has been successfully Registered conformed\n\n\nThanks " + name + "\nTeam AgroSarthi");
+
+        mailSender.send(message);
+    }
 }

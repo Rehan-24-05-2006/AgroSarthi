@@ -22,7 +22,7 @@ public class UserService {
 
     public final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    private ProducerService producerService;
+    private final ProducerService producerService;
 
     // Register user
     public Boolean userRegister(RegisterRequest request) {
@@ -36,19 +36,10 @@ public class UserService {
         user.setEmail(request.getEmail());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
         user.setRole(Role.USER);
+        producerService.UserAddNotificationEvent(user.getName(), user.getEmail());
+        producerService.saveUserInsideAdmin(user.getId(), user.getName(), user.getEmail());
+        producerService.UserRegister(user.getName(), user.getEmail());
         userRepository.save(user);
-
-        try {
-            Users dto = userRepository.findByEmail(user.getEmail()).orElse(null);
-            if (dto == null) {
-                throw new RuntimeException("Not event sent to Admin");
-            }
-            producerService.saveUserInsideAdmin(dto.getId(), dto.getName(), dto.getEmail());
-            producerService.UserAddNotificationEvent(user.getName(), user.getEmail());
-        } catch (Exception e) {
-            log.error(String.valueOf(e));
-        }
-
         return true;
     }
 

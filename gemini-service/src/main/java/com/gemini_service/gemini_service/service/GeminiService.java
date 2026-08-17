@@ -30,7 +30,7 @@ public class GeminiService {
     //    @Value("${gemini.api-key}")
     //    private String apiKey;
 
-    private final String apiKey = "AQ.Ab8RN6JvPHnBMNLbBHIJlDlObAZ7bhIxiVtaW_PkxZTJtp3unA";
+    private final String apiKey = "AQ.Ab8RN6JyshDJjDK4kahmDL5WstAjomI8k4epuVT_eKAmUFzN8Q";
 
 
     public DetectionResponse imageDetection(DetectionRequest request) {

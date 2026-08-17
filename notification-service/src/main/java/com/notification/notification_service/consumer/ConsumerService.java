@@ -3,6 +3,7 @@ package com.notification.notification_service.consumer;
 import com.notification.notification_service.service.EmailService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.example.auth.UserRegisterEvent;
 import org.example.notificationEvents.OtpEvent;
 import org.example.notificationEvents.RainAlertEvent;
 import org.example.notificationEvents.TaskCompletedAlert;
@@ -31,5 +32,10 @@ public class ConsumerService {
     @KafkaListener(topics = "task-complete-event", groupId = "notification-group")
     public void sendTaskCompletedAlert(TaskCompletedAlert event) {
         mailService.sendTaskCompleteMail(event.getEmail(), event.getTask());
+    }
+
+    @KafkaListener(topics = "user-register-event", groupId = "notification-group")
+    public void sendUserRegisterConformation(UserRegisterEvent event) {
+        mailService.sendUserRegisterConformationMail(event.getName(), event.getEmail());
     }
 }

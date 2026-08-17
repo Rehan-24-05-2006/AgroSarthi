@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.adminEvents.AdminNotification;
 import org.example.adminEvents.UsersData;
+import org.example.auth.UserRegisterEvent;
 import org.example.notificationEvents.OtpEvent;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
@@ -36,6 +37,11 @@ public class ProducerService {
         event.setSubject("Name User Added");
         event.setMessage("User is " + userName + ", and email is " + email + ", this time : " + LocalDateTime.now());
         kafkaTemplate.send("notification-save", event);
+    }
+
+    public void UserRegister(String name, String email) {
+        UserRegisterEvent event = new UserRegisterEvent(name, email);
+        kafkaTemplate.send("user-register-event", event);
     }
 
 }

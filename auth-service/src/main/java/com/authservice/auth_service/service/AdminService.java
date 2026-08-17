@@ -32,6 +32,7 @@ public class AdminService {
         admin.setEmail(request.getEmail());
         admin.setPassword(passwordEncoder.encode(request.getPassword()));
         admin.setRole(Role.ADMIN);
+        log.info("Admin Registered Successfully Done !");
         return true;
     }
 

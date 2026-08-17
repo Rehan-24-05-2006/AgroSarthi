@@ -1,6 +1,5 @@
 package com.adminservice.admin_service.entity;
 
-import lombok.AllArgsConstructor;
 import lombok.Data;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -12,6 +11,6 @@ public class HitCountGeminiORWeather {
     @Id
     private String id = "hit@12345678";
 
-    private Long weather;
-    private Long gemini;
+    private Long weather = 0L;
+    private Long gemini = 0L;
 }
