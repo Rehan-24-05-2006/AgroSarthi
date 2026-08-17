@@ -6,6 +6,27 @@ spring:
     gateway:
       server:
         webflux:
+
+          globalcors:
+            add-to-simple-url-handler-mapping: true
+
+            cors-configurations:
+              '[/**]':
+                allowedOrigins:
+                  - "http://localhost:5173"
+
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - OPTIONS
+
+                allowedHeaders:
+                  - "*"
+
+                allowCredentials: true
+
           routes:
 
             - id: auth-service
@@ -48,26 +69,11 @@ spring:
               enabled: true
               lower-case-service-id: true
 
-          globalcors:
-            cors-configurations:
-              '[/**]':
-                allowedOrigins:
-                  - "http://localhost:5173"
-                allowedMethods:
-                  - GET
-                  - POST
-                  - PUT
-                  - DELETE
-                  - OPTIONS
-                allowedHeaders:
-                  - "*"
-                allowCredentials: true
+server:
+  port: 8080
 
 jwt:
   secret: rehan-agro-sarthi-system-jwt-secret-key-2026-secure-384-bit
-
-server:
-  port: 8080
 
 eureka:
   client:

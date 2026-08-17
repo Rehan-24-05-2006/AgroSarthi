@@ -1,25 +1,12 @@
-import { Navigate } from "react-router-dom";
-import { isAuthenticated } from "../services/authService";
+// src/components/ProtectedRoute.jsx
+import React from "react";
+import { Navigate, Outlet } from "react-router-dom";
 
-function ProtectedRoute({ children }) {
+const ProtectedRoute = () => {
+    const token = localStorage.getItem("token");
+    const isAuthenticated = !!token;
 
-  const authenticated =
-    isAuthenticated();
-
-
-  if (!authenticated) {
-
-    return (
-      <Navigate
-        to="/login"
-        replace
-      />
-    );
-
-  }
-
-
-  return children;
-}
+    return isAuthenticated ? <Outlet /> : <Navigate to="/login" replace />;
+};
 
 export default ProtectedRoute;
