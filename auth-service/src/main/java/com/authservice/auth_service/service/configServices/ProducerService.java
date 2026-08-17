@@ -2,9 +2,13 @@ package com.authservice.auth_service.service.configServices;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.example.adminEvents.AdminNotification;
+import org.example.adminEvents.UsersData;
 import org.example.notificationEvents.OtpEvent;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
 
 @Service
 @RequiredArgsConstructor
@@ -20,6 +24,18 @@ public class ProducerService {
         System.out.println(event);
         kafkaTemplate.send("otp-generate", event);
         System.out.println("Event Successfully sent");
+    }
+
+    public void saveUserInsideAdmin(Long userId, String name, String email) {
+        UsersData event = new UsersData(userId, name, email);
+        kafkaTemplate.send("userInfo-save", event);
+    }
+
+    public void UserAddNotificationEvent(String userName, String email) {
+        AdminNotification event = new AdminNotification();
+        event.setSubject("Name User Added");
+        event.setMessage("User is " + userName + ", and email is " + email + ", this time : " + LocalDateTime.now());
+        kafkaTemplate.send("notification-save", event);
     }
 
 }

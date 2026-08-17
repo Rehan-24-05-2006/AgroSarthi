@@ -1,5 +1,6 @@
 package com.gemini_service.gemini_service.service;
 
+import com.gemini_service.gemini_service.producer.ProducerService;
 import lombok.RequiredArgsConstructor;
 import org.example.advisery.CropAdvisory;
 import org.example.crop_recommendation.CropRecommendationResponse;
@@ -23,6 +24,8 @@ import java.util.Map;
 @Service
 @RequiredArgsConstructor
 public class GeminiService {
+
+    private final ProducerService producerService;
 
     //    @Value("${gemini.api-key}")
     //    private String apiKey;
@@ -148,6 +151,8 @@ public class GeminiService {
                             "prevention",
                             "Not available"
                     );
+
+            producerService.sendGeminiHiteCount(1L);
 
             return new DetectionResponse(
                     disease,
@@ -317,6 +322,7 @@ public class GeminiService {
                             entity,
                             String.class
                     );
+            producerService.sendGeminiHiteCount(1L);
 
             String responseBody =
                     response.getBody();
@@ -470,6 +476,7 @@ public class GeminiService {
                             entity,
                             String.class
                     );
+            producerService.sendGeminiHiteCount(1L);
 
             JSONObject root = new JSONObject(response.getBody());
 

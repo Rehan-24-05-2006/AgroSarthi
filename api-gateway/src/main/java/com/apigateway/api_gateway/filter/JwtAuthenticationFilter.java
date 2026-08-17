@@ -30,7 +30,7 @@ public class JwtAuthenticationFilter implements GlobalFilter {
                 .getPath();
 
         // Allow login and register APIs
-        if(path.startsWith("/auth")){
+        if (path.equals("/auth/login") || path.equals("/auth/register")) {
             log.info("Allow authentication APIs");
             return chain.filter(exchange);
         }

@@ -15,6 +15,7 @@
         <option value="$PROJECT_DIR$/crop-disease-detecion-service/pom.xml" />
         <option value="$PROJECT_DIR$/advisory-service/pom.xml" />
         <option value="$PROJECT_DIR$/gemini-service/pom.xml" />
+        <option value="$PROJECT_DIR$/admin-service/pom.xml" />
       </list>
     </option>
   </component>

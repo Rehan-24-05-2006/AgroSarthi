@@ -38,6 +38,11 @@ spring:
               predicates:
                 - Path=/gemini/**
 
+            - id: admin-service
+              uri: lb://ADMIN-SERVICE
+              predicates:
+                - Path=/admin/**
+
           discovery:
             locator:
               enabled: true

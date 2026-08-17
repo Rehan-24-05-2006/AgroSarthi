@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.weather.weather_service.dto.*;
 import com.weather.weather_service.entity.WeatherAlert;
 import com.weather.weather_service.entity.WeatherHistory;
+import com.weather.weather_service.producer.KafkaProducerService;
 import com.weather.weather_service.repository.WeatherAlertRepository;
 import com.weather.weather_service.repository.WeatherHistoryRepository;
 
@@ -28,6 +29,7 @@ public class WeatherService {
     private final RestTemplate restTemplate;
     private final WeatherHistoryRepository weatherHistoryRepository;
     private final WeatherAlertRepository weatherAlertRepository;
+    private final KafkaProducerService producerService;
 
     @Value("${weather.api.key}")
     private String apiKey;
@@ -58,6 +60,7 @@ public class WeatherService {
         history.setFetchedAt(LocalDateTime.now());
 
         weatherHistoryRepository.save(history);
+        producerService.sendWeatherHiteCount(1L);
 
         return CurrentWeatherResponse.builder()
                 .city(city)
@@ -79,6 +82,7 @@ public class WeatherService {
         String response = restTemplate.getForObject(url, String.class);
 
         JSONObject json = new JSONObject(response);
+        producerService.sendWeatherHiteCount(1L);
 
         return ForecastResponse.builder()
                 .city(city)
@@ -94,7 +98,7 @@ public class WeatherService {
         String response = restTemplate.getForObject(url, String.class);
 
         JSONObject json = new JSONObject(response);
-
+        producerService.sendWeatherHiteCount(1L);
 
         return LocationWeatherResponse.builder()
                 .latitude(lat)
@@ -110,7 +114,6 @@ public class WeatherService {
 
     // Weather History
     public List<WeatherHistory> getHistory(String city) {
-
         return weatherHistoryRepository.findByCity(city);
     }
 
@@ -130,17 +133,17 @@ public class WeatherService {
                 ).toList();
     }
 
-    public double getRainProbability(String city){
+    public double getRainProbability(String city) {
         String url = "https://api.openweathermap.org/data/2.5/forecast?q=" + city + "&appid=" + apiKey + "&units=metric";
 
-        Map<String,Object> response = restTemplate.getForObject(url, Map.class);
+        Map<String, Object> response = restTemplate.getForObject(url, Map.class);
 
-        List<Map<String,Object>> list = (List<Map<String,Object>>) response.get("list");
+        List<Map<String, Object>> list = (List<Map<String, Object>>) response.get("list");
 
-        Map<String,Object> first = list.get(0);
+        Map<String, Object> first = list.get(0);
 
-        double pop = ((Number)first.get("pop")).doubleValue();
-
+        double pop = ((Number) first.get("pop")).doubleValue();
+        producerService.sendWeatherHiteCount(1L);
         return pop * 100;
     }
 
@@ -211,6 +214,7 @@ public class WeatherService {
         response.setRainProbability(
                 rainProbability * 100
         );
+        producerService.sendWeatherHiteCount(1L);
         return response;
     }
 }

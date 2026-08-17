@@ -3,6 +3,7 @@ package com.authservice.auth_service.controller;
 import com.authservice.auth_service.dto.LoginRequest;
 import com.authservice.auth_service.dto.LoginResponse;
 import com.authservice.auth_service.dto.RegisterRequest;
+import com.authservice.auth_service.service.AdminService;
 import com.authservice.auth_service.service.OtpService;
 import com.authservice.auth_service.service.UserService;
 import com.authservice.auth_service.service.configServices.AuthService;
@@ -20,10 +21,18 @@ public class AuthController {
     private final UserService userService;
     private final AuthService authService;
     private final OtpService otpService;
+    private final AdminService adminService;
 
+    // user register
     @PostMapping("/register")
     public ResponseEntity<Boolean> userRegister(@RequestBody RegisterRequest request) {
         return ResponseEntity.ok(userService.userRegister(request));
+    }
+
+    // Admin Register
+    @PostMapping("/admin/register")
+    public ResponseEntity<Boolean> adminRegister(@RequestBody RegisterRequest request) {
+        return ResponseEntity.ok(adminService.adminRegister(request));
     }
 
     @PostMapping("/login")

@@ -7,6 +7,7 @@ import com.userservice.user_service.dto.FarmerGetProfile;
 import com.userservice.user_service.dto.FarmerRegisterRequest;
 import com.userservice.user_service.entity.CityList;
 import com.userservice.user_service.entity.FarmerProfile;
+import com.userservice.user_service.producer.KafkaProducerService;
 import com.userservice.user_service.repository.UserCityRepository;
 import com.userservice.user_service.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +28,7 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final UserCityRepository cityRepository;
+    private final KafkaProducerService producerService;
 
     private final WeatherClient weatherClient;
     private final AuthClient authClient;
@@ -65,6 +67,7 @@ public class UserService {
                 log.error("Failed to save city email mapping", e);
             }
 
+            producerService.saveFarmerInsideAdmin(userId, dto.getLocation(), dto.getLandArea(), dto.getSoilType(), dto.getFarmingType());
             userRepository.save(dto);
             return true;
         }
@@ -133,5 +136,10 @@ public class UserService {
         farmer.setTemperature(weatherResponse.getTemperature());
 
         return farmer;
+    }
+
+    public void deleteFarmer(Long userId) {
+        boolean exit = userRepository.existsByUserId(userId);
+        if (exit) userRepository.deleteByUserId(userId);
     }
 }
